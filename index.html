@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr Bismark iStore — Apple Specialist, Sales &amp; Technical Hub</title>
+  <meta name="description"
+    content="Shop the latest iPhone, MacBook, iPad, Apple Watch, AirPods, and genuine accessories at Mr Bismark iStore. Trade-in, corporate quotes, and official warranty support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Top Announcement & Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span class="badge-dot"></span>
+        <span>Mr Bismark iStore &bull; Genuine Apple Devices &amp; Certified Service</span>
+      </div>
+      <div class="utility-right">
+        <span class="utility-hours">Open Daily: 10:00 AM &ndash; 8:00 PM</span>
+        <div class="currency-switch" role="group" aria-label="Currency Selector">
+          <button type="button" class="currency-btn active" data-currency="GHS">GHS &#8373;</button>
+          <button type="button" class="currency-btn" data-currency="USD">USD $</button>
+        </div>
+        <a href="#trade-in-rfq" class="utility-link">Trade-In &amp; RFQ</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Mr Bismark iStore Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path
+              d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Mr Bismark</strong> <span class="brand-accent">iStore</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-cat-link" data-filter="all">Store</button>
+        <button type="button" class="nav-cat-link" data-filter="iphone">iPhone</button>
+        <button type="button" class="nav-cat-link" data-filter="mac">Mac</button>
+        <button type="button" class="nav-cat-link" data-filter="ipad">iPad</button>
+        <button type="button" class="nav-cat-link" data-filter="watch">Watch</button>
+        <button type="button" class="nav-cat-link" data-filter="airpods">AirPods</button>
+        <button type="button" class="nav-cat-link" data-filter="accessories">Accessories</button>
+        <a href="#trade-in-rfq" class="nav-anchor-link">Trade-In &amp; RFQ</a>
+        <a href="#support-hub" class="nav-anchor-link">Support</a>
+        <a href="#showrooms" class="nav-anchor-link">Stores</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="searchToggleBtn" aria-label="Search catalog">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="bag-btn" id="openBagBtn" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l1 13H5L6 7z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="header-search-bar" id="headerSearchBar" hidden>
+      <div class="container header-search-inner">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input type="search" id="globalSearchInput"
+          placeholder="Search iPhone 16 Pro, MacBook Air M3, AirPods, MagSafe..." autocomplete="off" />
+        <button type="button" class="search-close-btn" id="searchCloseBtn">Clear</button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+      <div class="container mobile-nav-list">
+        <button type="button" class="nav-cat-link" data-filter="all">All Products</button>
+        <button type="button" class="nav-cat-link" data-filter="iphone">iPhone</button>
+        <button type="button" class="nav-cat-link" data-filter="mac">Mac</button>
+        <button type="button" class="nav-cat-link" data-filter="ipad">iPad</button>
+        <button type="button" class="nav-cat-link" data-filter="watch">Apple Watch</button>
+        <button type="button" class="nav-cat-link" data-filter="airpods">AirPods</button>
+        <button type="button" class="nav-cat-link" data-filter="accessories">Accessories</button>
+        <a href="#trade-in-rfq" class="nav-anchor-link">Trade-In &amp; Corporate RFQ</a>
+        <a href="#support-hub" class="nav-anchor-link">Warranty &amp; Support</a>
+        <a href="#showrooms" class="nav-anchor-link">Showrooms &amp; Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Promotional Slider -->
+    <section class="hero-section" aria-label="Featured Promotions">
+      <div class="hero-slider" id="heroSlider">
+        <!-- Slide 1: Dark Flagship iPhone -->
+        <article class="hero-slide hero-slide--dark active" data-slide="0">
+          <div class="container hero-grid">
+            <div class="hero-content">
+              <span class="hero-eyebrow">New Flagship Arrival</span>
+              <h1>iPhone 16 Pro</h1>
+              <p class="hero-subtitle">Grade 5 Titanium. A18 Pro chip. Built for Apple Intelligence &mdash; available
+                factory unlocked with 1-year Mr Bismark iStore warranty.</p>
+              <div class="hero-cta-group">
+                <button type="button" class="btn btn-primary hero-shop-btn" data-product-id="iphone-16-pro">Shop iPhone
+                  16 Pro</button>
+                <a href="#trade-in-rfq" class="btn btn-outline-light">Trade In &amp; Save</a>
+              </div>
+              <p class="hero-price-note">Starting from <strong class="price-display" data-usd="1099">GHS 17,584</strong>
+              </p>
+            </div>
+            <div class="hero-visual">
+              <div class="studio-art studio-art--hero" data-art="hero-iphone"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 2: Studio MacBook Pro -->
+        <article class="hero-slide hero-slide--light" data-slide="1">
+          <div class="container hero-grid">
+            <div class="hero-content">
+              <span class="hero-eyebrow eyebrow-blue">Pro Performance</span>
+              <h1>MacBook Pro M4</h1>
+              <p class="hero-subtitle">Liquid Retina XDR brilliance, up to 24 hours of battery life, and thunderbolt
+                speed for creators, developers, and enterprise teams.</p>
+              <div class="hero-cta-group">
+                <button type="button" class="btn btn-primary hero-shop-btn" data-product-id="macbook-pro-14-m4">Buy
+                  MacBook Pro</button>
+                <a href="#trade-in-rfq" class="btn btn-outline-dark">Request Corporate Quote</a>
+              </div>
+              <p class="hero-price-note">Starting from <strong class="price-display" data-usd="1599">GHS 25,584</strong>
+              </p>
+            </div>
+            <div class="hero-visual">
+              <div class="studio-art studio-art--hero" data-art="hero-mac"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 3: iPad Pro & Ecosystem -->
+        <article class="hero-slide hero-slide--tint" data-slide="2">
+          <div class="container hero-grid">
+            <div class="hero-content">
+              <span class="hero-eyebrow eyebrow-blue">Thinpossible Power</span>
+              <h1>iPad Pro M4</h1>
+              <p class="hero-subtitle">Ultra Retina XDR tandem OLED display paired with Apple Pencil Pro. Effortless
+                studio mobility from classroom to boardroom.</p>
+              <div class="hero-cta-group">
+                <button type="button" class="btn btn-primary hero-shop-btn" data-product-id="ipad-pro-m4">Explore iPad
+                  Pro</button>
+                <button type="button" class="btn btn-outline-dark nav-cat-link" data-filter="accessories">Shop
+                  Accessories</button>
+              </div>
+              <p class="hero-price-note">Starting from <strong class="price-display" data-usd="999">GHS 15,984</strong>
+              </p>
+            </div>
+            <div class="hero-visual">
+              <div class="studio-art studio-art--hero" data-art="hero-ipad"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Slider Controls -->
+      <div class="hero-controls">
+        <button type="button" class="hero-arrow" id="heroPrevBtn" aria-label="Previous slide">&#8249;</button>
+        <div class="hero-dots" id="heroDots" role="tablist" aria-label="Slide controls">
+          <button type="button" class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+          <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+          <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+        </div>
+        <button type="button" class="hero-arrow" id="heroNextBtn" aria-label="Next slide">&#8250;</button>
+      </div>
+    </section>
+
+    <!-- Category Quick Strip -->
+    <section class="category-strip" aria-label="Product Categories">
+      <div class="container">
+        <div class="category-strip-grid">
+          <button type="button" class="cat-tile active" data-filter="all">
+            <span class="cat-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </span>
+            <span>All Store</span>
+          </button>
+          <button type="button" class="cat-tile" data-filter="iphone">
+            <span class="cat-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="7" y="2.5" width="10" height="19" rx="2.2" />
+                <line x1="10.5" y1="5" x2="13.5" y2="5" />
+              </svg>
+            </span>
+            <span>iPhone</span>
+          </button>
+          <button type="button" class="cat-tile" data-filter="mac">
+            <span class="cat-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="4" y="4" width="16" height="11" rx="1.5" />
+                <path d="M2 18h20" />
+              </svg>
+            </span>
+            <span>Mac</span>
+          </button>
+          <button type="button" class="cat-tile" data-filter="ipad">
+            <span class="cat-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="5" y="3" width="14" height="18" rx="2" />
+                <circle cx="12" cy="18.5" r=".7" fill="currentColor" />
+              </svg>
+            </span>
+            <span>iPad</span>
+          </button>
+          <button type="button" class="cat-tile" data-filter="watch">
+            <span class="cat-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="7" y="6" width="10" height="12" rx="3" />
+                <path d="M9 6V3h6v3M9 18v3h6v-3" />
+              </svg>
+            </span>
+            <span>Watch</span>
+          </button>
+          <button type="button" class="cat-tile" data-filter="airpods">
+            <span class="cat-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M7 9a3 3 0 1 1 3 3v6a1.5 1.5 0 0 1-3 0V9z" />
+                <path d="M17 9a3 3 0 1 0-3 3v6a1.5 1.5 0 0 0 3 0V9z" />
+              </svg>
+            </span>
+            <span>AirPods</span>
+          </button>
+          <button type="button" class="cat-tile" data-filter="accessories">
+            <span class="cat-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="7" />
+                <circle cx="12" cy="12" r="2.5" />
+                <path d="M12 19v3" />
+              </svg>
+            </span>
+            <span>Accessories</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Value Highlights -->
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">&#10003;</div>
+          <div>
+            <h3>100% Genuine Apple</h3>
+            <p>Sealed, factory-unlocked hardware with verifiable serials.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">&#9889;</div>
+          <div>
+            <h3>Same-Day Express Delivery</h3>
+            <p>Fast dispatch in Accra &amp; Kumasi, insured nationwide courier.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">&#8644;</div>
+          <div>
+            <h3>Instant Trade-In Upgrade</h3>
+            <p>Swap your current iPhone or Mac toward a brand-new model.</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">&#128737;</div>
+          <div>
+            <h3>1-Year Store Warranty</h3>
+            <p>Dedicated diagnostics &amp; technical desk support from Mr Bismark.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spotlight Ecosystem Bento Grid -->
+    <section class="bento-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Curated Highlights</span>
+            <h2>The Mr Bismark iStore Experience</h2>
+          </div>
+          <p class="section-lead">Flagship Apple hardware paired with certified local service, trade-in flexibility, and
+            original partner accessories.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card bento-card--large bento-dark">
+            <div class="bento-copy">
+              <span class="pill-tag">Best Seller</span>
+              <h3>Apple Watch Ultra 2 &amp; AirPods Pro 2</h3>
+              <p>Titanium endurance on your wrist and Adaptive Audio in your ears. Save when bundled at checkout with
+                code <code>BISMARK10</code>.</p>
+              <button type="button" class="btn btn-primary hero-shop-btn" data-product-id="watch-ultra-2">View Watch
+                Ultra 2</button>
+            </div>
+            <div class="bento-media">
+              <div class="studio-art studio-art--bento" data-art="bento-watch-airpods"></div>
+            </div>
+          </div>
+
+          <div class="bento-card bento-light">
+            <div class="bento-copy">
+              <span class="pill-tag pill-blue">Education &amp; Business</span>
+              <h3>MacBook Air M3 Ready Stock</h3>
+              <p>Featherlight power for university students, founders, and creative studios. Flexible corporate
+                invoicing available.</p>
+              <button type="button" class="link-cta hero-shop-btn" data-product-id="macbook-air-13-m3">Shop MacBook Air
+                &rsaquo;</button>
+            </div>
+            <div class="bento-media-sm">
+              <div class="studio-art studio-art--bento-sm" data-art="bento-mac"></div>
+            </div>
+          </div>
+
+          <div class="bento-card bento-accent">
+            <div class="bento-copy">
+              <span class="pill-tag">Genuine Add-Ons</span>
+              <h3>MagSafe, Beats &amp; Protection</h3>
+              <p>Original 20W/35W USB-C adapters, MagSafe cases, Beats Studio Pro, and Moshi sleeves in stock.</p>
+              <button type="button" class="link-cta nav-cat-link" data-filter="accessories">Browse Accessories
+                &rsaquo;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Interactive Product Catalog -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <span class="section-kicker">Storefront Catalog</span>
+            <h2>Explore All Apple Devices</h2>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="catalog-search-box">
+              <input type="search" id="catalogSearchInput" placeholder="Filter by model or spec..."
+                aria-label="Filter catalog products" />
+            </div>
+            <select id="catalogSortSelect" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="catalogFilterPills" role="tablist" aria-label="Category Filter">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="iphone">iPhone</button>
+          <button type="button" class="filter-pill" data-filter="mac">Mac</button>
+          <button type="button" class="filter-pill" data-filter="ipad">iPad</button>
+          <button type="button" class="filter-pill" data-filter="watch">Apple Watch</button>
+          <button type="button" class="filter-pill" data-filter="airpods">AirPods</button>
+          <button type="button" class="filter-pill" data-filter="accessories">Accessories</button>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="catalogCountText">Showing 12 products</span>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="empty-state" id="catalogEmptyState" hidden>
+          <h3>No matching devices found</h3>
+          <p>Try clearing your search filter or exploring another Apple category.</p>
+          <button type="button" class="btn btn-primary" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trade-In Estimator & Request For Quote (RFQ) -->
+    <section class="rfq-section" id="trade-in-rfq">
+      <div class="container rfq-grid">
+        <!-- Trade-In Calculator -->
+        <div class="panel-card">
+          <span class="section-kicker">Upgrade Smart</span>
+          <h2>Instant Trade-In Estimator</h2>
+          <p class="panel-desc">Bring your eligible Apple device to Mr Bismark iStore and apply its value immediately
+            toward a new iPhone, Mac, or iPad.</p>
+
+          <form id="tradeInForm" class="stack-form">
+            <div class="form-row">
+              <label for="tradeDevice">Current Device</label>
+              <select id="tradeDevice" required>
+                <option value="580">iPhone 15 Pro Max</option>
+                <option value="490">iPhone 15 Pro</option>
+                <option value="390">iPhone 14 Pro Max</option>
+                <option value="320">iPhone 14 / 13 Pro</option>
+                <option value="210">iPhone 12 / 12 Pro</option>
+                <option value="650">MacBook Pro M2 / M3</option>
+                <option value="420">MacBook Air M1 / M2</option>
+                <option value="300">iPad Air / iPad Pro</option>
+              </select>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-row">
+                <label for="tradeStorage">Storage Capacity</label>
+                <select id="tradeStorage">
+                  <option value="1">128GB / 256GB Base</option>
+                  <option value="1.12">512GB (+12%)</option>
+                  <option value="1.22">1TB+ (+22%)</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="tradeCondition">Physical Condition</label>
+                <select id="tradeCondition">
+                  <option value="1">Mint (No scratches, 90%+ battery)</option>
+                  <option value="0.85">Good (Light wear, fully working)</option>
+                  <option value="0.65">Fair (Visible wear, working screen)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="trade-estimate-box">
+              <div>
+                <span class="estimate-label">Estimated Trade-In Credit</span>
+                <strong class="estimate-value" id="tradeEstimateValue">GHS 9,280</strong>
+              </div>
+              <span class="estimate-note">Final inspection in-store takes 10 mins</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Lock Estimate &amp; Book Swap</button>
+            <p class="form-feedback" id="tradeInFeedback" hidden></p>
+          </form>
+        </div>
+
+        <!-- Corporate & Custom Request For Quote (RFQ) -->
+        <div class="panel-card panel-card--dark">
+          <span class="section-kicker">Business &amp; Institutional</span>
+          <h2>Request For Quote (RFQ)</h2>
+          <p class="panel-desc">Need bulk MacBooks for your organization, custom RAM/SSD specs, or official pro-forma
+            invoicing? Send your request directly to our sales desk.</p>
+
+          <form id="rfqForm" class="stack-form">
+            <div class="form-row-2">
+              <div class="form-row">
+                <label for="rfqName">Full Name / Company</label>
+                <input type="text" id="rfqName" placeholder="e.g. Kwame Mensah / Apex Ltd" required />
+              </div>
+              <div class="form-row">
+                <label for="rfqPhone">Phone / WhatsApp</label>
+                <input type="tel" id="rfqPhone" placeholder="+233 24 000 0000" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-row">
+                <label for="rfqEmail">Email Address</label>
+                <input type="email" id="rfqEmail" placeholder="procurement@company.com" required />
+              </div>
+              <div class="form-row">
+                <label for="rfqQty">Estimated Quantity</label>
+                <input type="number" id="rfqQty" min="1" value="5" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="rfqDetails">Requested Models &amp; Configurations</label>
+              <textarea id="rfqDetails" rows="3" placeholder="e.g. 5x MacBook Air M3 16GB/512GB + 5x iPhone 16 128GB..."
+                required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Submit Quote Request</button>
+            <p class="form-feedback" id="rfqFeedback" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warranty Checker & Tech Guides -->
+    <section class="support-section" id="support-hub">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Technical Support &amp; Guides</span>
+            <h2>Warranty Hub &amp; Apple Insights</h2>
+          </div>
+          <p class="section-lead">Verify your Mr Bismark iStore warranty coverage or explore curated guides on migrating
+            and mastering your Apple gear.</p>
+        </div>
+
+        <div class="warranty-banner">
+          <div class="warranty-info">
+            <h3>Check Device Warranty &amp; Service Status</h3>
+            <p>Enter your receipt ID or Apple serial number (try <code>MBI-2026-PRO</code> or any 10+ character serial)
+              to check coverage.</p>
+          </div>
+          <form id="warrantyForm" class="warranty-form">
+            <input type="text" id="warrantySerialInput" placeholder="Enter Serial / Receipt ID..." required />
+            <button type="submit" class="btn btn-primary">Verify Status</button>
+          </form>
+        </div>
+        <div class="warranty-result" id="warrantyResult" hidden></div>
+
+        <div class="guides-grid">
+          <article class="guide-card">
+            <span class="guide-tag">Getting Started</span>
+            <h3>Switching from Android to iPhone in 15 Minutes</h3>
+            <p>Bring over your WhatsApp chats, contacts, photos, and banking apps seamlessly with Move to iOS and our
+              in-store setup desk.</p>
+            <button type="button" class="link-cta open-guide-btn" data-guide="android-ios">Read Guide &rsaquo;</button>
+          </article>
+
+          <article class="guide-card">
+            <span class="guide-tag">Software Spotlight</span>
+            <h3>Apple Intelligence on iPhone 16 &amp; M-Series Mac</h3>
+            <p>Discover Writing Tools, smart notification summaries, Clean Up in Photos, and next-gen Siri workflows
+              built into your device.</p>
+            <button type="button" class="link-cta open-guide-btn" data-guide="apple-intelligence">Read Guide
+              &rsaquo;</button>
+          </article>
+
+          <article class="guide-card">
+            <span class="guide-tag">Device Care</span>
+            <h3>Protecting Battery Health &amp; Why Genuine Chargers Matter</h3>
+            <p>Keep your iPhone and MacBook battery above 90% longevity using certified USB-C PD bricks and optimized
+              charging.</p>
+            <button type="button" class="link-cta open-guide-btn" data-guide="battery-care">Read Guide &rsaquo;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showrooms, Hours & Callback -->
+    <section class="showrooms-section" id="showrooms">
+      <div class="container showrooms-grid">
+        <div class="showrooms-list">
+          <span class="section-kicker">Visit Us In Person</span>
+          <h2>Mr Bismark iStore Showrooms</h2>
+          <p class="section-lead">Experience every device hands-on, get free screen protector installation on iPhone
+            purchases, or visit our diagnostics counter.</p>
+
+          <div class="branch-cards">
+            <div class="branch-card">
+              <div class="branch-badge">Flagship Showroom</div>
+              <h3>Accra Flagship &mdash; Osu / Spintex Wing</h3>
+              <p>Oxford Street Tech Plaza, Ground Floor, Accra</p>
+              <ul>
+                <li><strong>Hours:</strong> Mon &ndash; Sun, 10:00 AM &ndash; 8:00 PM</li>
+                <li><strong>Sales Line:</strong> +233 54 000 1984</li>
+                <li><strong>Email:</strong> sales@mrbismarkistore.com</li>
+              </ul>
+            </div>
+
+            <div class="branch-card">
+              <div class="branch-badge">Regional Hub</div>
+              <h3>Kumasi City Showcase</h3>
+              <p>Asokwa Lake Road Pavilion, Suite 14, Kumasi</p>
+              <ul>
+                <li><strong>Hours:</strong> Mon &ndash; Sun, 10:00 AM &ndash; 8:00 PM</li>
+                <li><strong>Tech Desk:</strong> +233 55 000 2026</li>
+                <li><strong>Email:</strong> tech@mrbismarkistore.com</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Request a Store Callback</h3>
+          <p class="panel-desc">Unsure which MacBook configuration or iPhone capacity fits you best? Leave your number
+            and Mr Bismark&rsquo;s specialist team will call you back.</p>
+          <form id="callbackForm" class="stack-form">
+            <div class="form-row">
+              <label for="cbName">Your Name</label>
+              <input type="text" id="cbName" placeholder="Your full name" required />
+            </div>
+            <div class="form-row">
+              <label for="cbPhone">Phone / WhatsApp Number</label>
+              <input type="tel" id="cbPhone" placeholder="+233 ..." required />
+            </div>
+            <div class="form-row">
+              <label for="cbBranch">Preferred Showroom</label>
+              <select id="cbBranch">
+                <option value="Accra Flagship">Accra Flagship</option>
+                <option value="Kumasi Showcase">Kumasi Showcase</option>
+                <option value="Nationwide Delivery">Nationwide Delivery Desk</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Request Callback</button>
+            <p class="form-feedback" id="callbackFeedback" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path
+                  d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+              </svg>
+            </span>
+            <span class="brand-text"><strong>Mr Bismark</strong> <span class="brand-accent">iStore</span></span>
+          </div>
+          <p class="footer-note">Your trusted Apple Specialist destination for brand-new iPhones, Macs, iPads, Watches,
+            AirPods, trade-ins, and genuine accessories.</p>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" id="newsletterEmail" placeholder="Email for new launch drops..." required />
+            <button type="submit">Join</button>
+          </form>
+          <p class="form-feedback" id="newsletterFeedback" hidden></p>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Shop Categories</h4>
+          <ul>
+            <li><button type="button" class="nav-cat-link" data-filter="iphone">iPhone</button></li>
+            <li><button type="button" class="nav-cat-link" data-filter="mac">MacBook &amp; iMac</button></li>
+            <li><button type="button" class="nav-cat-link" data-filter="ipad">iPad</button></li>
+            <li><button type="button" class="nav-cat-link" data-filter="watch">Apple Watch</button></li>
+            <li><button type="button" class="nav-cat-link" data-filter="airpods">AirPods &amp; Beats</button></li>
+            <li><button type="button" class="nav-cat-link" data-filter="accessories">MagSafe &amp; Chargers</button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Services &amp; Support</h4>
+          <ul>
+            <li><a href="#trade-in-rfq">Device Trade-In</a></li>
+            <li><a href="#trade-in-rfq">Corporate RFQ</a></li>
+            <li><a href="#support-hub">Warranty Verification</a></li>
+            <li><a href="#support-hub">Android to iOS Guide</a></li>
+            <li><a href="#showrooms">Book Technical Desk</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Store Info</h4>
+          <ul>
+            <li>Accra Flagship &bull; 10am&ndash;8pm</li>
+            <li>Kumasi Showcase &bull; 10am&ndash;8pm</li>
+            <li>sales@mrbismarkistore.com</li>
+            <li>tech@mrbismarkistore.com</li>
+            <li>Promo code: <code>BISMARK10</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear">2026</span> Mr Bismark iStore. All rights reserved. Apple, iPhone, Mac, iPad,
+          Watch, and AirPods are trademarks of Apple Inc.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal-backdrop" id="productModalBackdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Close modal">&times;</button>
+      <div class="modal-product-layout" id="modalProductContent">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Guide Modal -->
+  <div class="modal-backdrop" id="guideModalBackdrop" hidden>
+    <div class="modal-dialog modal-dialog--narrow" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+      <button type="button" class="modal-close" id="closeGuideModal" aria-label="Close guide">&times;</button>
+      <div id="guideModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="bagDrawerBackdrop" hidden>
+    <aside class="bag-drawer" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+      <div class="bag-header">
+        <div>
+          <h3>Your Shopping Bag</h3>
+          <span class="bag-sub" id="bagDrawerSub">0 items selected</span>
+        </div>
+        <button type="button" class="modal-close" id="closeBagBtn" aria-label="Close bag">&times;</button>
+      </div>
+
+      <div class="bag-items" id="bagItemsList">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="bag-footer" id="bagFooter">
+        <div class="promo-row">
+          <input type="text" id="promoCodeInput" placeholder="Promo code (try BISMARK10)" />
+          <button type="button" id="applyPromoBtn">Apply</button>
+        </div>
+        <p class="promo-status" id="promoStatus"></p>
+
+        <div class="bag-summary">
+          <div class="summary-line"><span>Subtotal</span><span id="bagSubtotal">GHS 0</span></div>
+          <div class="summary-line" id="bagDiscountRow" hidden><span>Promo Discount</span><span id="bagDiscount">-GHS
+              0</span></div>
+          <div class="summary-line"><span>Express Delivery</span><span>Complimentary</span></div>
+          <div class="summary-total"><span>Total</span><strong id="bagTotal">GHS 0</strong></div>
+        </div>
+
+        <div class="checkout-actions">
+          <button type="button" class="btn btn-primary btn-full" id="placeOrderBtn">Complete Reservation /
+            Order</button>
+          <button type="button" class="btn btn-outline-dark btn-full" id="whatsappOrderBtn">Order via WhatsApp
+            Summary</button>
+        </div>
+        <p class="form-feedback" id="checkoutFeedback" hidden></p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="art.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
